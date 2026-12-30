@@ -1,0 +1,49 @@
+/* Shelf 専用のレイアウト。共通の base.css と他ページには影響しない。 */
+.shelf-page #wrapper {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.shelf-page #contents {
+  display: grid;
+  grid-template-columns: minmax(200px, 27.5%) minmax(0, 1fr);
+  align-items: start;
+  overflow: visible;
+}
+
+/* clearfix の疑似要素が grid のセルを占有しないようにする。 */
+.shelf-page #contents::before,
+.shelf-page #contents::after {
+  display: none;
+}
+
+.shelf-page #leftcolumn,
+.shelf-page #rightcolumn {
+  float: none;
+  width: auto;
+  min-width: 0;
+}
+
+.shelf-page #rightcolumn {
+  margin: 0;
+}
+
+.shelf-page #leftcolumn {
+  position: sticky;
+  top: 20px;
+}
+
+/* 既存サイトメニューの直下に置く Shelf の子メニュー */
+.shelf-page #menu .shelf-branch > a {
+  font-weight: 700;
+  color: #666;
+}
+
+.shelf-page #menu .shelf-branch > a:hover {
+  color: #fff;
+}
+
+/* 背景色や太い罫線を使わず、インデントと小さなマークで階層を示す。 */
+.shelf-page #menu .shelf-navigation {
+  padding: 5px 0 8px 18px;
+}

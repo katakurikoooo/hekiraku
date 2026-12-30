@@ -1,0 +1,9 @@
+/* Wikiの装飾画像を表示しない。元のstyle.cssの配色や罫線は保持する。 */
+a:hover,
+.rahm01,
+nav li a:hover,
+h1,
+h2,
+#open {
+  background-image: none !important;
+}

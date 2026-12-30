@@ -1,0 +1,325 @@
+@charset "UTF-8";
+
+/* Chromatic Ever After index page CSS */
+
+/* ウェブフォント */
+@import url('https://fonts.googleapis.com/css?family=Noto+Serif+JP&display=swap');
+
+/* 源暎こぶり明朝 */
+@font-face {
+    font-family: '源暎こぶり明朝';
+    font-display: swap;
+    src: url("../fonts/GenEiKoburiMin6-R.ttf") format("truetype");
+}
+
+/*-------------------------------------------------
+  全体
+-------------------------------------------------*/
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-weight: normal;
+    font-family: 'Noto Serif JP', serif;
+}
+
+body,
+body.fable-index {
+    text-align: center;
+    background-color: #ffffff;
+    line-height: 1.85;
+    letter-spacing: 0.09em;
+    font-size: 13px;
+    color: #58251D;
+}
+
+/*-------------------------------------------------
+  リンク
+-------------------------------------------------*/
+
+a {
+    text-decoration: none;
+    background: linear-gradient(transparent 64%, rgba(191, 145, 0, 0.22) 36%);
+    color: #58251D;
+    transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+a:hover {
+    background: linear-gradient(transparent 44%, rgba(191, 145, 0, 0.42) 56%);
+    color: #3a1711;
+    box-shadow: 0 6px 14px -12px #58251D;
+}
+
+/*-------------------------------------------------
+  ヘッダー（古書の扉・褪せた紺と真鍮）
+-------------------------------------------------*/
+
+header {
+    margin: 0 auto;
+    padding: 4.5em 1.5em;
+    background: linear-gradient(180deg, #3b3542 0%, #2d2933 100%);
+    color: #f3ece0;
+    border-bottom: 1px solid #b59a6a;
+}
+
+header h1 span,
+section h2,
+article h1 {
+    font-family: '源暎こぶり明朝', serif;
+}
+
+header h1 {
+    position: relative;
+    margin: 0 auto;
+    padding: 1.5em;
+    width: 220px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    word-break: break-all;
+    border: 1px solid rgba(214, 191, 146, 0.75);
+    font-size: 1.15em;
+    line-height: 1.6;
+}
+
+header h1::before {
+    position: absolute;
+    display: block;
+    content: '';
+    top: 6px;
+    left: 6px;
+    right: -6px;
+    bottom: -6px;
+    border: 1px solid rgba(214, 191, 146, 0.35);
+    background-color: rgba(243, 236, 224, 0.04);
+    pointer-events: none;
+}
+
+/* フェードイン */
+
+header span {
+    animation: FadeIn 3.5s ease;
+}
+
+/* 補足テキスト */
+
+header p {
+    margin: 2.5em auto 0;
+    color: #e6dccb;
+    font-size: 0.92em;
+}
+
+header a {
+    color: #f3ece0;
+    background: none;
+}
+
+header a:hover {
+    background: none;
+    box-shadow: none;
+    color: #e6d7b2;
+}
+
+/*-------------------------------------------------
+  セクション（囲いなし・余白と横線のみ）
+-------------------------------------------------*/
+
+section {
+    margin: 3em auto;
+    padding: 0 1.4em;
+    background: none;
+    border: none;
+    box-shadow: none;
+    text-align: left;
+    word-break: break-all;
+}
+
+section h2 {
+    margin-bottom: 0.9em;
+    padding-bottom: 0.35em;
+    border-bottom: 1px solid #BF9100;
+    font-size: 1.25em;
+    color: #58251D;
+    letter-spacing: 0.14em;
+}
+
+/*-------------------------------------------------
+  リスト
+-------------------------------------------------*/
+
+section ul {
+    list-style-type: none;
+}
+
+section ol {
+    list-style-position: inside;
+    list-style-type: decimal-leading-zero;
+}
+
+section li {
+    position: relative;
+    margin: 0.75em 0;
+    padding-left: 1.5em;
+}
+
+section li::before {
+    content: '†';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #BF9100;
+    font-size: 0.9em;
+}
+
+section li.marginalia::before {
+    content: '※';
+    color: #58251D;
+}
+
+section p {
+    margin: 0 auto 1em;
+    width: 95%;
+    font-size: 12px;
+    color: #58251D;
+}
+
+/*-------------------------------------------------
+  フッター
+-------------------------------------------------*/
+
+footer {
+    margin: 2.5em auto;
+    font-size: 12px;
+    color: #58251D;
+}
+
+footer a {
+    background: linear-gradient(transparent 66%, rgba(191, 145, 0, 0.28) 34%);
+}
+
+/*-------------------------------------------------
+  Article / Menu / Line / Form（互換維持）
+-------------------------------------------------*/
+
+article {
+    margin: 3em auto;
+    width: 80%;
+    max-width: 500px;
+}
+
+article p {
+    margin: 1em auto 1.5em;
+    text-align: justify;
+    word-break: break-all;
+}
+
+.menu {
+    margin: 1em auto 1.5em;
+}
+
+.menu li {
+    display: inline-block;
+    margin: 0 0.5em;
+}
+
+#line {
+    width: 100%;
+    height: 80px;
+    background-color: rgba(191, 145, 0, 0.08);
+    border-top: 1px dashed #BF9100;
+    border-bottom: 1px dashed #BF9100;
+}
+
+@keyframes FadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+textarea,
+input[type] {
+    -webkit-appearance: none;
+    padding: 0.2em 0.5em;
+    background-color: #ffffff;
+    border: 1px solid rgba(191, 145, 0, 0.5);
+    border-radius: 0;
+    color: #58251D;
+}
+
+textarea {
+    width: 200px;
+    height: 70px;
+}
+
+input[type=text] {
+    width: 80px;
+}
+
+input[type=submit] {
+    width: auto;
+}
+
+/*-------------------------------------------------
+  768px以上
+-------------------------------------------------*/
+
+@media screen and (min-width: 768px) {
+    body,
+    body.fable-index {
+        font-size: 14px;
+    }
+
+    header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4em 2em;
+    }
+
+    header h1 {
+        margin: 0 0 0 auto;
+    }
+
+    header aside {
+        flex-basis: 400px;
+        margin-left: 64px;
+        margin-right: auto;
+        text-align: left;
+    }
+
+    header p {
+        margin: 0;
+    }
+
+    main {
+        margin: 3em auto;
+        max-width: 700px;
+    }
+
+    section h2 {
+        border-bottom: 2px solid #BF9100;
+    }
+
+    section li {
+        padding-right: 1em;
+    }
+}
+
+/*-------------------------------------------------
+  1024px以上
+-------------------------------------------------*/
+
+@media screen and (min-width: 1024px) {
+    main {
+        max-width: 920px;
+    }
+}
