@@ -47,3 +47,31 @@
 .shelf-page #menu .shelf-navigation {
   padding: 5px 0 8px 18px;
 }
+
+/* スマートフォン・タブレットでの縦並び表示 */
+@media screen and (max-width: 800px) {
+
+  .shelf-page #contents {
+    display: block;
+  }
+
+  .shelf-page #leftcolumn,
+  .shelf-page #rightcolumn {
+    float: none;
+    width: 100%;
+  }
+
+  .shelf-page #leftcolumn {
+    position: static;
+    margin: 0;
+  }
+
+  .shelf-page #menu nav > ul,
+  .shelf-page #menu .shelf-navigation {
+    display: block;
+  }
+
+  .shelf-page #rightcolumn {
+    margin-top: 20px;
+  }
+}
